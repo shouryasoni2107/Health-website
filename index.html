@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healthcare | Comprehensive care under one roof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:oklch(24% .035 255);--muted:oklch(51% .025 255);--paper:oklch(97% .012 95);--surface:oklch(99% .008 95);--line:oklch(88% .025 95);--brand:oklch(45% .12 177);--brand-dark:oklch(34% .08 177);--soft:oklch(92% .045 177);--coral:oklch(67% .13 34);--sun:oklch(87% .13 92);--shadow:0 18px 45px oklch(24% .035 255/.09);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer;border:0}h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}.serif{font-family:Newsreader,Georgia,serif}
+.top{background:var(--brand-dark);color:oklch(95% .02 95);padding:9px 5vw;display:flex;justify-content:space-between;gap:20px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}.top a{color:var(--sun);font-weight:700}header{position:sticky;top:0;z-index:5;background:oklch(97% .012 95/.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav{max-width:1240px;margin:auto;padding:18px 5vw;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}.mark{width:34px;height:34px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:var(--coral);display:grid;place-items:center;color:var(--surface)}.mark span{transform:rotate(45deg);font-size:1.2rem}.links{display:flex;gap:23px;color:var(--muted);font-size:.9rem}.links a:hover{color:var(--brand)}.nav-actions{display:flex;align-items:center;gap:10px}.portal{border:1px solid var(--line);padding:10px 14px;border-radius:99px;color:var(--brand-dark);font-weight:700;font-size:.84rem}.primary{background:var(--brand);color:var(--surface);padding:12px 17px;border-radius:99px;font-weight:700;transition:transform .2s var(--ease),background .2s}.primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.hero{max-width:1240px;margin:auto;padding:72px 5vw 76px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:70px}.eyebrow{color:var(--brand);font-weight:700;font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}.hero h1{font-size:clamp(3.2rem,6vw,6.3rem);line-height:.93;letter-spacing:-.065em;max-width:700px}.hero h1 em{font-style:normal;color:var(--coral)}.hero-copy{font-size:1.08rem;color:var(--muted);max-width:530px;margin:26px 0 30px}.actions{display:flex;gap:12px;align-items:center}.secondary{border:1px solid var(--line);padding:11px 17px;border-radius:99px;font-weight:700}.secondary:hover{color:var(--brand);border-color:var(--brand)}
+.art{min-height:450px;position:relative;background:var(--soft);border-radius:42% 42% 15px 42%;overflow:hidden}.art:before{content:'';position:absolute;right:7%;top:6%;width:68%;height:68%;border-radius:50%;background:var(--sun)}.arch{position:absolute;left:15%;bottom:0;width:55%;height:82%;border-radius:180px 180px 0 0;background:var(--coral);opacity:.88}.person{position:absolute;left:28%;bottom:0;width:28%;height:67%;background:oklch(72% .06 54);border-radius:48% 48% 10px 10px}.person:before,.doc:before{content:'';position:absolute;top:-14%;width:74%;aspect-ratio:1;border-radius:50%;background:oklch(57% .08 42)}.person:before{left:13%}.doc{position:absolute;right:10%;bottom:0;width:30%;height:75%;background:var(--brand);border-radius:45% 45% 10px 10px}.doc:before{left:17%;background:oklch(59% .07 38)}.doc:after{content:'+';position:absolute;left:-7%;top:34%;font-size:5rem;color:var(--surface);font-weight:300;transform:rotate(-10deg)}.label{position:absolute;left:22px;bottom:22px;background:var(--surface);padding:12px 15px;border-radius:14px;font-size:.8rem;box-shadow:var(--shadow)}.label strong{display:block;font-size:1rem;color:var(--brand-dark)}
+.emergency{background:var(--coral);color:var(--surface);padding:18px 5vw}.emergency-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}.emergency h2{font-size:1.2rem}.emergency p{font-size:.88rem;opacity:.86}.call{background:var(--surface);color:var(--brand-dark);padding:11px 16px;border-radius:99px;font-weight:700;white-space:nowrap}
+.section{max-width:1240px;margin:auto;padding:92px 5vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:35px}.section-head h2{font-size:clamp(2rem,3vw,3.3rem);letter-spacing:-.05em;line-height:1}.section-head p{color:var(--muted);max-width:390px}.link{color:var(--brand);font-weight:700;font-size:.9rem;white-space:nowrap}.services{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.service{padding:25px 18px 28px 0;border-right:1px solid var(--line);margin-right:18px;transition:transform .25s var(--ease);cursor:pointer}.service:last-child{border:0}.service:hover{transform:translateY(-4px)}.icon{width:42px;height:42px;border-radius:13px;background:var(--sun);display:grid;place-items:center;color:var(--brand-dark);font-size:1.2rem;margin-bottom:20px}.service:nth-child(2n) .icon{background:var(--soft)}.service h3{font-size:1rem;margin-bottom:6px}.service p{color:var(--muted);font-size:.83rem}
+.dark{background:var(--brand-dark);color:var(--surface);max-width:none}.dark-inner{max-width:1240px;margin:auto;padding:88px 5vw;display:grid;grid-template-columns:.75fr 1.25fr;gap:100px}.dark h2{font-size:clamp(2.3rem,4vw,4.3rem);line-height:.97;letter-spacing:-.06em}.dark h2 em{color:var(--sun);font-style:normal}.dark .intro{color:oklch(86% .03 177);margin-top:22px;max-width:330px}.why-list{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}.why{padding:20px 0;border-bottom:1px solid oklch(65% .06 177/.4);display:flex;gap:14px}.why b{color:var(--sun);font-size:1.1rem}.why h3{font-size:1rem}.why p{font-size:.82rem;color:oklch(82% .03 177);margin-top:4px}
+.booking{background:var(--surface);border-radius:28px;padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1.15fr;gap:35px;align-items:center}.booking h2{font-size:2.2rem;letter-spacing:-.05em}.booking p{color:var(--muted);margin:12px 0 22px}.steps{display:flex;gap:8px;margin-bottom:24px}.step{height:4px;flex:1;border-radius:10px;background:var(--line)}.step.on{background:var(--coral)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.76rem;color:var(--muted);font-weight:700}.field select,.field input{border:1px solid var(--line);background:var(--paper);padding:12px;border-radius:10px;color:var(--ink);outline:0}.field select:focus,.field input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--soft)}.note{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin-top:15px}.dot{width:8px;height:8px;border-radius:50%;background:#62aa69}
+.doctors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.doctor{background:var(--surface);padding:18px;border-radius:22px;border:1px solid var(--line);transition:transform .25s var(--ease)}.doctor:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.portrait{height:210px;border-radius:16px;background:var(--soft);position:relative;overflow:hidden;margin-bottom:17px}.portrait:before{content:'';position:absolute;width:110px;height:110px;left:calc(50% - 55px);top:28px;border-radius:50%;background:oklch(62% .07 37)}.portrait:after{content:'';position:absolute;width:170px;height:145px;left:calc(50% - 85px);bottom:-28px;border-radius:90px 90px 0 0;background:var(--brand)}.doctor:nth-child(2) .portrait{background:oklch(93% .06 35)}.doctor:nth-child(2) .portrait:after{background:var(--coral)}.doctor:nth-child(3) .portrait{background:oklch(93% .07 93)}.doctor:nth-child(3) .portrait:after{background:var(--brand-dark)}.meta{display:flex;justify-content:space-between;gap:12px}.doctor h3{font-size:1.15rem}.doctor small{color:var(--muted);display:block;margin-top:3px}.available{font-size:.72rem;color:var(--brand);font-weight:700;background:var(--soft);padding:5px 8px;border-radius:99px;height:max-content;white-space:nowrap}.doctor .link{display:inline-block;margin-top:19px}
+.packages{display:grid;grid-template-columns:1.25fr .75fr .75fr;gap:16px}.package{min-height:245px;border-radius:22px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.package:first-child{background:var(--coral);color:var(--surface)}.package:nth-child(2){background:var(--sun)}.package:nth-child(3){background:var(--soft)}.package h3{font-size:1.45rem;letter-spacing:-.04em}.package p{font-size:.88rem;max-width:270px;opacity:.78}.price{font-size:1.7rem;font-weight:700}.price small{font-size:.75rem;font-weight:500}.package button{background:transparent;color:inherit;padding:0;text-align:left;font-weight:700;font-size:.88rem}
+.quote-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.quote-mark{font-size:7rem;color:var(--coral);line-height:.45}.quote blockquote{font-family:Newsreader,Georgia,serif;font-size:clamp(2rem,3vw,3.3rem);line-height:1.02;letter-spacing:-.04em}.quote cite{font-style:normal;color:var(--muted);display:block;margin-top:22px;font-size:.9rem}.quote-card{background:var(--sun);border-radius:30px;padding:34px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.stars{color:var(--coral);letter-spacing:.1em}
+footer{background:var(--ink);color:oklch(92% .02 95);padding:55px 5vw 25px}.foot{max-width:1240px;margin:auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}.foot-brand p{color:oklch(70% .025 255);max-width:280px;margin-top:16px;font-size:.9rem}.foot-col h3{font-size:.8rem;color:var(--sun);letter-spacing:.1em;text-transform:uppercase;margin-bottom:15px}.foot-col a{display:block;color:oklch(78% .025 255);font-size:.88rem;margin:8px 0}.bottom{max-width:1240px;margin:48px auto 0;padding-top:17px;border-top:1px solid oklch(43% .03 255);color:oklch(63% .025 255);font-size:.78rem;display:flex;justify-content:space-between}.float{display:none}.toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:var(--surface);padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:9;font-size:.88rem}.toast.show{transform:none;opacity:1}
+@media(max-width:950px){.links{display:none}.hero{grid-template-columns:1fr;gap:38px;padding-top:48px}.art{min-height:360px}.services{grid-template-columns:repeat(3,1fr);row-gap:22px}.service:nth-child(3){border-right:0}.dark-inner{grid-template-columns:1fr;gap:45px}.booking{grid-template-columns:1fr}.foot{grid-template-columns:1.4fr 1fr 1fr}}
+@media(max-width:620px){.top{padding:8px 18px;font-size:.66rem}.top span{display:none}nav{padding:14px 18px}.nav-actions .portal{display:none}.hero{padding:42px 18px 48px}.hero h1{font-size:3.55rem}.art{min-height:300px}.emergency{padding:16px 18px}.emergency-inner{align-items:flex-start}.emergency p{font-size:.75rem}.call{font-size:.78rem;padding:10px 12px}.section{padding:60px 18px}.section-head{display:block}.section-head h2{margin-bottom:14px}.section-head .link{display:inline-block;margin-top:18px}.services{grid-template-columns:1fr 1fr}.service{border-right:0!important;margin:0;padding:20px 10px 22px 0!important;border-top:1px solid var(--line)}.service:first-child,.service:nth-child(2){border-top:0}.dark-inner{padding:62px 18px}.why-list{grid-template-columns:1fr}.booking{padding:21px}.booking h2{font-size:1.8rem}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.doctors{grid-template-columns:1fr}.doctor{display:grid;grid-template-columns:115px 1fr;gap:15px}.portrait{height:130px;grid-row:span 2;margin:0}.portrait:before{width:65px;height:65px;left:25px;top:20px}.portrait:after{width:100px;height:85px;left:8px}.doctor .link{margin-top:12px}.packages{grid-template-columns:1fr}.package:first-child{min-height:225px}.quote-wrap{grid-template-columns:1fr;gap:22px}.foot{grid-template-columns:1fr 1fr;gap:28px}.foot-brand{grid-column:1/-1}.bottom{display:block;margin-top:32px}.bottom span{display:block;margin-top:6px}.float{display:grid;place-items:center;position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:var(--coral);color:var(--surface);font-size:1.3rem;z-index:4;box-shadow:0 8px 24px oklch(24% .035 255/.2)}}
+</style>
+</head>
+<body>
+<div class="top"><span>Same-day care, diagnostics, and follow-up under one roof</span><a href="tel:**********">Emergency line: **********</a></div>
+<header><nav><a class="brand" href="#home"><span class="mark"><span>+</span></span><span>Healthcare</span></a><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div><div class="nav-actions"><a class="portal" href="#portal">Patient portal</a><a class="primary" href="#booking">Book appointment</a></div></nav></header>
+<main>
+<section class="hero" id="home"><div><div class="eyebrow">Care that keeps you moving</div><h1>Comprehensive healthcare <em>under one roof.</em></h1><p class="hero-copy">Advanced diagnostics, experienced specialists, and a calmer way to take care of what matters most.</p><div class="actions"><a class="primary" href="#booking">Book an appointment ↗</a><a class="secondary" href="tel:**********">Call reception</a></div></div><div class="art"><div class="arch"></div><div class="person"></div><div class="doc"></div><div class="label"><strong>Healthcare is open today</strong>8:00 am to 8:00 pm</div></div></section>
+<section class="emergency"><div class="emergency-inner"><div><h2>Emergency?</h2><p>24×7 ambulance support available</p></div><a class="call" href="tel:**********">Call **********</a></div></section>
+<section class="section" id="services"><div class="section-head"><div><div class="eyebrow">What Healthcare does</div><h2>One visit. A clearer next step.</h2></div><p>From preventive screenings to specialist consultations, your care stays connected.</p></div><div class="services"><div class="service" data-name="Diagnostics"><div class="icon">⌁</div><h3>Diagnostics</h3><p>CT, MRI, ultrasound, X-ray</p></div><div class="service" data-name="Laboratory"><div class="icon">◒</div><h3>Laboratory</h3><p>Fast, reliable blood reports</p></div><div class="service" data-name="Specialists"><div class="icon">✦</div><h3>Specialists</h3><p>Cardiology, neurology, and more</p></div><div class="service" data-name="Physiotherapy"><div class="icon">↗</div><h3>Physiotherapy</h3><p>Move better, recover stronger</p></div><div class="service" data-name="Pharmacy"><div class="icon">✚</div><h3>Pharmacy</h3><p>Prescriptions, right downstairs</p></div></div></section>
+<section class="dark" id="about"><div class="dark-inner"><div><div class="eyebrow" style="color:var(--sun)">Why Healthcare</div><h2>Good care feels <em>thoughtful.</em></h2><p class="intro">Every detail is designed around less waiting, clearer answers, and more time with the people caring for you.</p></div><div class="why-list"><div class="why"><b>✓</b><div><h3>Experienced doctors</h3><p>Specialists who explain, listen, and stay connected.</p></div></div><div class="why"><b>✓</b><div><h3>Modern equipment</h3><p>Accurate diagnostics without sending you across town.</p></div></div><div class="why"><b>✓</b><div><h3>Fast reports</h3><p>Digital delivery, so you can keep your care moving.</p></div></div><div class="why"><b>✓</b><div><h3>Cashless insurance</h3><p>Support with the paperwork and the next step.</p></div></div><div class="why"><b>✓</b><div><h3>Digital records</h3><p>Your reports and prescriptions in one secure place.</p></div></div><div class="why"><b>✓</b><div><h3>Patient-first care</h3><p>Clear pricing, kind coordination, no runaround.</p></div></div></div></div></section>
+<section class="section" id="booking"><div class="booking"><div><div class="eyebrow">Start here</div><h2>Find a time that works for you.</h2><p>Choose a department and Healthcare will show the next available slots. No phone tag.</p><div class="steps"><span class="step on"></span><span class="step"></span><span class="step"></span><span class="step"></span></div><div class="note"><span class="dot"></span> Usually confirmed within 2 minutes</div></div><form id="form"><div class="fields"><div class="field full"><label>Department</label><select><option>General consultation</option><option>Cardiology</option><option>Orthopedics</option><option>Gynecology</option><option>Diagnostics</option></select></div><div class="field"><label>Preferred date</label><input type="date"></div><div class="field"><label>Time of day</label><select><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div><div class="field full"><label>Your name</label><input id="name" placeholder="e.g. Aditi Sharma" required></div><div class="field full"><button class="primary" type="submit">Show available slots →</button></div></div></form></div></section>
+<section class="section" id="doctors"><div class="section-head"><div><div class="eyebrow">Your care team</div><h2>Meet the people behind Healthcare.</h2></div><a class="link" href="#doctors">View all doctors ↗</a></div><div class="doctors"><article class="doctor"><div class="portrait"></div><div class="meta"><div><h3>Dr. Ayesha Menon</h3><small>MBBS, MD · Internal Medicine</small></div><span class="available">Available today</span></div><a class="link" href="#booking">Book with Ayesha ↗</a></article><article class="doctor"><div class="portrait"></div><div class="meta"><div><h3>Dr. Rohan Mehta</h3><small>MBBS, DNB · Cardiology</small></div><span class="available">Next: Thu</span></div><a class="link" href="#booking">Book with Rohan ↗</a></article><article class="doctor"><div class="portrait"></div><div class="meta"><div><h3>Dr. Kavya Rao</h3><small>MBBS, MS · Orthopedics</small></div><span class="available">Available today</span></div><a class="link" href="#booking">Book with Kavya ↗</a></article></div></section>
+<section class="section" id="packages"><div class="section-head"><div><div class="eyebrow">Healthcare packages</div><h2>Prevention is a powerful plan.</h2></div><p>Thoughtful screenings built around real life stages and risks.</p></div><div class="packages"><article class="package"><div><h3>Executive checkup</h3><p>A broad annual screen for busy schedules and peace of mind.</p></div><div><div class="price">₹4,999 <small>starting at</small></div><button onclick="notify('Executive checkup selected')">View package →</button></div></article><article class="package"><div><h3>Heart screening</h3><p>Know your numbers early.</p></div><div><div class="price">₹2,499</div><button onclick="notify('Heart screening selected')">View package →</button></div></article><article class="package"><div><h3>Women’s wellness</h3><p>Care that keeps pace with you.</p></div><div><div class="price">₹2,999</div><button onclick="notify('Women’s wellness selected')">View package →</button></div></article></div></section>
+<section class="section"><div class="quote-wrap"><div class="quote"><div class="quote-mark">“</div><blockquote>Healthcare made the complicated part feel simple. I knew exactly what to do next.</blockquote><cite>Priya S. · Patient since 2022</cite></div><div class="quote-card"><div class="stars">★★★★★</div><strong>Trusted by 12,000+ patients</strong><span>“Clear reports, kind staff, and no wasted hours.”<br><small>Arjun K. · Annual health package</small></span></div></div></section>
+</main>
+<footer id="contact"><div class="foot"><div class="foot-brand"><a class="brand" href="#home"><span class="mark"><span>+</span></span><span>Healthcare</span></a><p>Thoughtful healthcare for every stage of life, close to home.</p></div><div class="foot-col"><h3>Explore</h3><a href="#about">About Healthcare</a><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#packages">Packages</a></div><div class="foot-col"><h3>Patient care</h3><a href="#booking">Appointments</a><a href="#portal">Patient portal</a><a href="#contact">Insurance</a><a href="#contact">FAQs</a></div><div class="foot-col"><h3>Contact</h3><a href="tel:**********">**********</a><a href="mailto:care@healthcare.example">care@healthcare.example</a><a href="#contact">Directions ↗</a><a href="#contact">8:00 am to 8:00 pm</a></div></div><div class="bottom"><span>© 2026 Healthcare</span><span>Privacy · Accessibility · Patient safety</span></div></footer>
+<a class="float" href="tel:**********" aria-label="Call emergency line">☎</a><div class="toast" id="toast"></div>
+<script>const toast=document.getElementById('toast');let t;function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),2600)}document.querySelectorAll('.service').forEach(x=>x.onclick=()=>notify(x.dataset.name+' services are ready to explore'));document.getElementById('form').onsubmit=e=>{e.preventDefault();let n=document.getElementById('name').value.trim();notify(n?`Thanks, ${n}. Healthcare is finding the best slots now.`:'Add your name so Healthcare can hold the appointment.');document.querySelectorAll('.step')[1].classList.add('on')}</script>
+</body></html>

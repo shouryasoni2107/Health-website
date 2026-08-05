@@ -1,1 +1,3 @@
-# Health-website
+# HealthCare Website
+
+Healthcare clinic website prototype.
